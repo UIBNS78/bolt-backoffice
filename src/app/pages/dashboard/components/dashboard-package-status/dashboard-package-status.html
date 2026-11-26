@@ -1,19 +1,17 @@
 <div class="flex flex-col gap-4 border rounded-xl border-gray-200 flex-1 p-4">
     <div class="flex justify-between items-center">
         <p class="font-bold">Status des colis</p>
-        <p-button size="small" [rounded]="true" [text]="true" severity="secondary">
-            <div class="flex items-center gap-2 justify-between">
-                <small>Aujourd'hui</small>
-                <i class="pi pi-calendar" style="font-size: 0.8rem;"></i>
-            </div>
-        </p-button>
+        <app-select-date-button
+            [disabled]="isLoading()"
+            (selectedDateChange)="selectedDate.set($event)" 
+        />
     </div>
-    <p-metergroup [value]="packages">
+    <p-metergroup [value]="packageStats()"class="block rounded-xl overflow-hidden">
         <ng-template pTemplate="label"></ng-template>
         <ng-template pTemplate="meter" let-value>
             <span 
                 [style.background]="value.color"
-                [style.width]="value.value + '%'"
+                [style.width]="value.percent + '%'"
                 class="flex items-center justify-center h-full transition-all duration-500 first:rounded-l-xl last:rounded-r-xl"
                 pTooltip="{{ value.label }}: {{ value.value }} colis"
                 tooltipPosition="top"
@@ -21,7 +19,7 @@
         </ng-template>
     </p-metergroup>
     <div class="flex flex-col gap-3">
-        @for (package of packages; track $index) {
+        @for (package of packageStats(); track $index) {
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <i class="pi pi-circle-fill" [style]="{ fontSize: '0.5rem', color: package.color }"></i>
