@@ -10,9 +10,11 @@ export type DmPerformance = {
     dmId: number;
     name: string;
     firstName: string;
-    totalCount: number;
-    payment: number;
-    deliveryPrices: number;
+    totals: {
+        count: number;
+        payment: number;
+        deliveryPrice: number;
+    };
     stats: {
         pending: DmPerformanceStats;
         inProgress: DmPerformanceStats;

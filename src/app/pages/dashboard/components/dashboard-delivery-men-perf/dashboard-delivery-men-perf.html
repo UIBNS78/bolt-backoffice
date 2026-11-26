@@ -11,15 +11,15 @@
             <tr>
                 <th>Nom</th>
                 <th style="text-align: center;">Nombre de colis</th>
-                <th style="text-align: center;">Colis</th>
-                <th style="text-align: center;">Vers. propriétaire</th>
-                <th style="text-align: center;">Vers. frais de livraison</th>
+                <th style="text-align: center;">Statuts</th>
+                <th style="text-align: end;">Vers. propriétaire</th>
+                <th style="text-align: end;">Vers. frais de livraison</th>
             </tr>
         </ng-template>
         <ng-template #body let-man let-last>
             <tr>
                 <td class="font-bold">{{ man.name[0].toUpperCase() + ". " + man.firstName }}</td>
-                <td style="text-align: center;">{{ man.totalCount }}</td>
+                <td style="text-align: center;">{{ man.totals.count }}</td>
                 <td>
                     <div class="flex items-center justify-center gap-2">
                         <div class="flex items-center justify-center">
@@ -56,8 +56,15 @@
                         </div>
                     </div>
                 </td>
-                <td class="font-bold" style="text-align: center;">{{ man.payment | ariary }}</td>
-                <td class="font-bold" style="text-align: center;">{{ man.deliveryPrices | ariary }}</td>
+                <td>
+                    <div class="flex flex-col">
+                        <p class="font-bold" style="text-align: end;" pTooltip="Versement reçu" tooltipPosition="right">{{ man.stats.delivered.totalPrice | ariary }}</p>
+                        @if (man.totals.payment > 0) {
+                            <span class="text-gray-500" style="text-align: end; font-size: 0.7rem;" pTooltip="Prix total" tooltipPosition="right">{{ man.totals.payment | ariary }}</span>
+                        }
+                    </div>
+                </td>
+                <td class="font-bold" style="text-align: end;">{{ man.totals.deliveryPrice | ariary }}</td>
             </tr>
         </ng-template>
     </p-table>
