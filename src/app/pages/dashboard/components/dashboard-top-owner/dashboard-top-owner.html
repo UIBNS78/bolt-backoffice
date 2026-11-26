@@ -3,35 +3,34 @@
         <p class="font-bold">Top 3 propriétaire</p>
     </div>
     <div class="flex justify-between items-center">
-        <div class="flex flex-col gap-3">
-            <div class="flex items-center gap-2">
-                <p-overlay-badge severity="info" class="inline-flex">
-                    <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" />
-                </p-overlay-badge>
-                <div class="flex flex-col">
-                    <p>Rabary Lodge</p>
-                    <small class="text-gray-400">3 000 000 Ar</small>
+        <div class="flex flex-col gap-5">
+            @for (owner of data(); track $index; let i = $index) {
+                <div class="flex items-center gap-2">
+                    <p-image [preview]="owner.profilePicture" alt="Profile picture" width="30">
+                        <ng-template #indicator>
+                            <i class="pi pi-eye text-white" style="font-size: 0.8rem;"></i>
+                        </ng-template>
+                        <ng-template #image>
+                            <p-avatar 
+                                [label]="!owner.profilePicture ? owner.commercialName[0] : undefined"
+                                [image]="owner.profilePicture?.thumbnail ?? undefined"
+                                shape="circle" 
+                            />
+                        </ng-template>
+                        <ng-template #preview let-style="style" let-previewCallback="previewCallback">
+                            <img [src]="owner.profilePicture?.original ?? undefined" alt="Profile picture" [style]="style" (click)="previewCallback()" />
+                        </ng-template>
+                    </p-image>
+                    <div class="flex flex-col">
+                        <p>{{ owner.commercialName }}</p>
+                        <div class="flex items-center gap-2">
+                            <small class="text-gray-400">{{ owner.totalPackages }} colis</small>
+                            <div class="size-2 rounded-xl" [ngStyle]="{ 'background-color': colors()[i] }"></div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <p-overlay-badge severity="warn" class="inline-flex">
-                    <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png" shape="circle" />
-                </p-overlay-badge>
-                <div class="flex flex-col">
-                    <p>USA Shirt</p>
-                    <small class="text-gray-400">700 000 Ar</small>
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <p-overlay-badge severity="contrast" class="inline-flex">
-                    <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle" />
-                </p-overlay-badge>
-                <div class="flex flex-col">
-                    <p>Mikata</p>
-                    <small class="text-gray-400">100 000 Ar</small>
-                </div>
-            </div>
+            }
         </div>
-        <p-chart type="doughnut" [data]="data" [options]="options" class="w-36" />
+        <p-chart type="doughnut" [data]="chartData()" [options]="options" class="w-36" />
     </div>
 </div>

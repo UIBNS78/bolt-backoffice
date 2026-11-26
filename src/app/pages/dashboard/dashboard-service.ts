@@ -4,6 +4,7 @@ import { PackageStats } from './types/package-stats';
 import { Observable } from 'rxjs';
 import { environment } from 'environments/environment';
 import { format } from 'date-fns';
+import { TopOwner } from './types/top-owner';
 
 @Injectable({
   providedIn: 'root',
@@ -20,5 +21,9 @@ export class DashboardService {
     });
     
     return this.http.get<PackageStats[]>(`${environment.apiURL}/dashboard/package-stats`, { params });
+  }
+
+  getTopOwners(): Observable<TopOwner[]> {
+    return this.http.get<TopOwner[]>(`${environment.apiURL}/dashboard/top-owners`);
   }
 }
