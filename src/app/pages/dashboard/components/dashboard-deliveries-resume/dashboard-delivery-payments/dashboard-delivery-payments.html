@@ -1,17 +1,17 @@
-<div class="border border-gray-200 rounded-xl p-4 flex-1">
-    <div class="flex flex-col items-start gap-4">
-        <div class="flex items-center justify-center p-4 rounded-full bg-gray-100">
+<div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+        <div class="flex items-center justify-center p-3 rounded-full bg-gray-100">
             <i class="pi pi-wallet"></i>
         </div>
-        <div class="flex flex-col w-full">
+        <div class="flex flex-col">
             <span class="text-gray-500" style="font-size: 0.7rem;">Total versements</span>
-            <div class="flex justify-between items-center">
-                <p class="font-bold" style="font-size: 1rem;">{{ totalDelivered() | ariary }}</p>
-                @if (totalDelivered() > 0) {
-                    <p-button (click)="openDetailsDialog.set(true)" icon="pi pi-ellipsis-v" [text]="true" severity="secondary" size="small" pTooltip="Plus de détails"></p-button>
-                }
-            </div>
+            <p class="font-bold" style="font-size: 1rem;">{{ totalDelivered() | ariary }}</p>
         </div>
+    </div>
+    <div class="flex justify-between items-center">
+        @if (totalDelivered() > 0) {
+            <p-button (click)="openDetailsDialog.set(true)" icon="pi pi-ellipsis-v" [text]="true" severity="secondary" size="small" pTooltip="Plus de détails" tooltipPosition="left"></p-button>
+        }
     </div>
 </div>
 

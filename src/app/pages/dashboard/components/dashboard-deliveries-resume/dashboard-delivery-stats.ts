@@ -6,6 +6,7 @@ import { SelectDateButton } from '../select-date-button/select-date-button';
 import { DashboardService } from '../../dashboard-service';
 import { finalize, Subject, takeUntil } from 'rxjs';
 import { DeliveryStats, deliveryStatsDefaultValues } from '../../types/delivery-stats';
+import { DividerModule } from 'primeng/divider';
 
 @Component({
   selector: 'app-dashboard-delivery-stats',
@@ -14,6 +15,7 @@ import { DeliveryStats, deliveryStatsDefaultValues } from '../../types/delivery-
     DashboardDeliveryCounts,
     DashboardDeliveryPayments,
     DashboardDeliveryPrices,
+    DividerModule
   ],
   templateUrl: './dashboard-delivery-stats.html',
   styleUrl: './dashboard-delivery-stats.css',

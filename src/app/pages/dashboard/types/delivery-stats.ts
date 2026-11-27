@@ -1,5 +1,4 @@
 import { DeliveryStatus } from "@shared/types/delivery";
-import { PackageStatus } from "@shared/types/package";
 
 export const deliveryStatsDefaultValues: DeliveryStats = {
     delivery: {
@@ -13,7 +12,14 @@ export const deliveryStatsDefaultValues: DeliveryStats = {
     },
     payments: [],
     deliveryPrices: {
-        totals: [],
+        total: 0,
+        status: {
+            pending: 0,
+            inProgress: 0,
+            delivered: 0,
+            reported: 0,
+            cancelled: 0,
+        },
         delta: {
             diff: 0,
             percent: 0,
@@ -55,10 +61,14 @@ export type DeliveryPayment = {
 }
 
 export type DeliveryPricesStats = {
-    totals: {
-        status: PackageStatus;
-        value: number;
-    }[];
+    total: number;
+    status: {
+        pending: number;
+        inProgress: number;
+        delivered: number;
+        reported: number;
+        cancelled: number;
+    };
     delta: Delta;
 }
 

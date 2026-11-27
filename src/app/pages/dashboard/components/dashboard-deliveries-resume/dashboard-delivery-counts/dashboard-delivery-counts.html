@@ -1,26 +1,4 @@
 <div class="flex flex-col gap-6 border border-gray-200 rounded-xl p-4 h-full">
-    <div class="flex flex-col gap-3">
-        <p-metergroup [value]="data().counts"class="block rounded-xl overflow-hidden">
-            <ng-template pTemplate="label"></ng-template>
-            <ng-template pTemplate="meter" let-value>
-                <span 
-                    [style.background]="value.color"
-                    [style.width]="value.percent + '%'"
-                    class="flex items-center justify-center h-full transition-all duration-500 first:rounded-l-xl last:rounded-r-xl"
-                    pTooltip="{{ value.label }} : {{ value.value }} courses"
-                    tooltipPosition="top"
-                ></span>
-            </ng-template>
-        </p-metergroup>
-        <div class="flex items-center justify-evenly">
-            @for (count of data().counts; track $index) {
-                <div class="flex items-center gap-2">
-                    <i [ngClass]="count.icon" [style.color]="count.color" style="font-size: 0.7rem;"></i>
-                    <span class="text-gray-500">{{ count.value }}</span>
-                </div>
-            }
-        </div>
-    </div>
     <div class="flex flex-col items-start gap-2">
         <span class="text-gray-500" style="font-size: 0.7rem;">Total courses</span>
         <div class="flex justify-between items-center w-full">
@@ -50,6 +28,28 @@
                     {{ data().delta.percent }}%
                 </small>
             </div>
+        </div>
+    </div>
+    <div class="flex flex-col gap-3">
+        <p-metergroup [value]="data().counts"class="block rounded-xl overflow-hidden">
+            <ng-template pTemplate="label"></ng-template>
+            <ng-template pTemplate="meter" let-value>
+                <span 
+                    [style.background]="value.color"
+                    [style.width]="value.percent + '%'"
+                    class="flex items-center justify-center h-full transition-all duration-500 first:rounded-l-xl last:rounded-r-xl"
+                    pTooltip="{{ value.label }} : {{ value.value }} courses"
+                    tooltipPosition="top"
+                ></span>
+            </ng-template>
+        </p-metergroup>
+        <div class="flex items-center justify-evenly">
+            @for (count of data().counts; track $index) {
+                <div class="flex items-center gap-2">
+                    <i [ngClass]="count.icon" [style.color]="count.color" style="font-size: 0.7rem;"></i>
+                    <span class="text-gray-500">{{ count.value }}</span>
+                </div>
+            }
         </div>
     </div>
 </div>
