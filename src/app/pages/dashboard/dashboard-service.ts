@@ -6,6 +6,7 @@ import { environment } from 'environments/environment';
 import { format } from 'date-fns';
 import { TopOwner } from './types/top-owner';
 import { DmPerformance } from './types/dm-performance';
+import { UsersCount } from './types/users-count';
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +27,10 @@ export class DashboardService {
 
   getTopOwners(): Observable<TopOwner[]> {
     return this.http.get<TopOwner[]>(`${environment.apiURL}/dashboard/top-owners`);
+  }
+
+  getUsersCount(): Observable<UsersCount> {
+    return this.http.get<UsersCount>(`${environment.apiURL}/dashboard/users-count`);
   }
 
   getDmPerformance(date: Date): Observable<DmPerformance[]> {
