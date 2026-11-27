@@ -7,8 +7,16 @@
             <span class="text-gray-500" style="font-size: 0.7rem;">Total versements</span>
             <div class="flex justify-between items-center">
                 <p class="font-bold" style="font-size: 1rem;">{{ totalDelivered() | ariary }}</p>
-                <p-button icon="pi pi-ellipsis-v" [text]="true" severity="secondary" size="small" pTooltip="Plus de détails"></p-button>
+                @if (totalDelivered() > 0) {
+                    <p-button (click)="openDetailsDialog.set(true)" icon="pi pi-ellipsis-v" [text]="true" severity="secondary" size="small" pTooltip="Plus de détails"></p-button>
+                }
             </div>
         </div>
     </div>
 </div>
+
+<app-delivery-payments-dialog 
+    [visible]="openDetailsDialog()" 
+    (closeEmitter)="openDetailsDialog.set(false)"
+    [data]="data()"
+/>
