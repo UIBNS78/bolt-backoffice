@@ -1,4 +1,4 @@
-<div class="flex flex-col justify-between border border-gray-200 rounded-xl p-4 h-full">
+<div class="flex flex-col gap-6 border border-gray-200 rounded-xl p-4 h-full">
     <div class="flex flex-col gap-3">
         <p-metergroup [value]="data().counts"class="block rounded-xl overflow-hidden">
             <ng-template pTemplate="label"></ng-template>
@@ -22,7 +22,7 @@
         </div>
     </div>
     <div class="flex flex-col items-start gap-2">
-        <span class="text-gray-500" style="font-size: 0.7rem;">Courses d'aujourd'hui</span>
+        <span class="text-gray-500" style="font-size: 0.7rem;">Total courses</span>
         <div class="flex justify-between items-center w-full">
             <p class="font-bold" style="font-size: 1rem;">{{ data().counts.filter(c => c.status !== 0).reduce((acc, cur) => acc + cur.value, 0) }}</p>
             <div 

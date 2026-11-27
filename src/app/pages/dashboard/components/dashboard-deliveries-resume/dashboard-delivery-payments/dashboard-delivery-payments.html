@@ -1,14 +1,13 @@
 <div class="border border-gray-200 rounded-xl p-4 flex-1">
-    <div class="flex flex-col items-start gap-2">
-        <div class="flex items-center justify-center p-4 rounded-full bg-amber-100">
-            <i class="pi pi-wallet text-amber-800"></i>
+    <div class="flex flex-col items-start gap-4">
+        <div class="flex items-center justify-center p-4 rounded-full bg-gray-100">
+            <i class="pi pi-wallet"></i>
         </div>
-        <small class="text-gray-500">Vers. propriétaire d'ajourd'hui</small>
-        <div class="flex justify-between items-center w-full">
-            <p class="font-bold" style="font-size: 1rem;">428 000 Ar</p>
-            <div class="flex items-center bg-red-50 py-1 px-2 gap-1 rounded-md">
-                <i class="pi pi-arrow-down-right text-red-500" style="font-size: 0.6rem;"></i>
-                <small class="text-red-500">10.4%</small>
+        <div class="flex flex-col w-full">
+            <span class="text-gray-500" style="font-size: 0.7rem;">Total versements</span>
+            <div class="flex justify-between items-center">
+                <p class="font-bold" style="font-size: 1rem;">{{ totalDelivered() | ariary }}</p>
+                <p-button icon="pi pi-ellipsis-v" [text]="true" severity="secondary" size="small" pTooltip="Plus de détails"></p-button>
             </div>
         </div>
     </div>
