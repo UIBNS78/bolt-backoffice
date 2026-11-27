@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 import { TopOwner } from './types/top-owner';
 import { DmPerformance } from './types/dm-performance';
 import { UsersCount } from './types/users-count';
+import { DeliveryStats } from './types/delivery-stats';
 
 @Injectable({
   providedIn: 'root',
@@ -31,6 +32,16 @@ export class DashboardService {
 
   getUsersCount(): Observable<UsersCount> {
     return this.http.get<UsersCount>(`${environment.apiURL}/dashboard/users-count`);
+  }
+
+  getDeliveryStats(date: Date): Observable<DeliveryStats> {
+    const params = new HttpParams({
+      fromObject: {
+        date: format(date, 'yyyy-MM-dd')
+      }
+    });
+
+    return this.http.get<DeliveryStats>(`${environment.apiURL}/dashboard/delivery-stats`, { params });
   }
 
   getDmPerformance(date: Date): Observable<DmPerformance[]> {

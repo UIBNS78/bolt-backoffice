@@ -1,0 +1,20 @@
+<div class="flex flex-col gap-2 flex-1">
+    <div class="flex justify-between items-center">
+        <p class="font-bold">Courses</p>
+        <app-select-date-button
+            [disabled]="isLoading()"
+            (selectedDateChange)="selectedDate.set($event)" 
+        />
+    </div>
+    <div class="flex items-stretch gap-3">
+        <div class="flex-1">
+            <app-dashboard-delivery-counts [data]="data().delivery"></app-dashboard-delivery-counts>
+        </div>
+        <div class="flex-1">
+            <app-dashboard-delivery-payments [data]="data().payments"></app-dashboard-delivery-payments>
+        </div>
+        <div class="flex-1">
+            <app-dashboard-delivery-prices [data]="data().deliveryPrices"></app-dashboard-delivery-prices>
+        </div>
+    </div>
+</div>
