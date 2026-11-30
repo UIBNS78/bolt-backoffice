@@ -42,13 +42,28 @@ export class SelectDateRangeButton {
         return `${format(startOfWeek(selectedDate, { locale: fr }), formatStr, { locale: fr })} - ${format(endOfWeek(selectedDate, { locale: fr }), formatStr, { locale: fr })}`;
       
       case CHART_FILTER.month:
-        if (isThisMonth(selectedDate)) {
-          return "Ce mois";
+        if (isThisYear(selectedDate)) {
+          return "Cette année";
         }
-        return format(selectedDate, isThisYear(selectedDate) ? "MMMM" : "MMMM yyyy", { locale: fr });
+        return format(selectedDate, "yyyy", { locale: fr });
 
       case CHART_FILTER.year:
         return `${format(subYears(selectedDate, 4), "yyyy", { locale: fr })} - ${isThisYear(selectedDate) ? "Cette année" : format(selectedDate, "yyyy", { locale: fr })}`;
+    }
+  });
+  protected disabledNext: Signal<boolean> = computed(() => {
+    const date: Date = this.selectedDate();
+    const filter: ChartFilterType = this.filter();
+    switch (filter) {
+      case CHART_FILTER.week:
+        return isThisWeek(date, { locale: fr });
+
+      case CHART_FILTER.month:
+      case CHART_FILTER.year:
+        return isThisYear(date);
+      
+      default:
+        return false;
     }
   });
   
@@ -74,16 +89,15 @@ export class SelectDateRangeButton {
         break;
         
       case CHART_FILTER.month:
-        if (isThisMonth(this.selectedDate())) return;
+        if (isThisYear(this.selectedDate())) return;
 
-        this.setAndEmit(addMonths(this.selectedDate(), 1));
+        this.setAndEmit(addYears(this.selectedDate(), 1));
         break;
 
       case CHART_FILTER.year:
         if (isThisYear(this.selectedDate())) return;
         
-        const endYear: Date = endOfYear(this.selectedDate());
-        this.setAndEmit(addYears(endYear, 1));
+        this.setAndEmit(addYears(this.selectedDate(), 1));
         break;
     }
   }
@@ -96,12 +110,11 @@ export class SelectDateRangeButton {
         break;
         
       case CHART_FILTER.month:
-        this.setAndEmit(subMonths(this.selectedDate(), 1));
+        this.setAndEmit(subYears(this.selectedDate(), 1));
         break;
 
       case CHART_FILTER.year:
-        const startYear: Date = startOfYear(this.selectedDate());
-        this.setAndEmit(subYears(startYear, 1));
+        this.setAndEmit(subYears(this.selectedDate(), 1));
         break;
     }
   }
