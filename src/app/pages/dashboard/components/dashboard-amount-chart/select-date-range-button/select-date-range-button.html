@@ -1,0 +1,51 @@
+<p-buttongroup>
+    <p-button 
+        (click)="handlePrevious()"
+        severity="secondary" 
+        icon="pi pi-chevron-left" 
+        [rounded]="true" 
+        [text]="true" 
+        [outlined]="true" 
+        size="small" 
+        [disabled]="disabled()"
+    />
+    <p-button 
+        (click)="datepicker.toggle($event)" 
+        [outlined]="true"
+        severity="secondary" 
+        size="small" 
+        [text]="true"
+        [rounded]="true"
+        [disabled]="disabled()"
+    >
+        <small>{{ dateLabel() }}</small>
+    </p-button>
+    <p-button 
+        (click)="handleNext()"
+        severity="secondary" 
+        icon="pi pi-chevron-right" 
+        [rounded]="true" 
+        [text]="true" 
+        [outlined]="true" 
+        size="small"
+        [disabled]="disabled() || isTodaySelected()"
+    />
+</p-buttongroup>
+
+<p-popover #datepicker>
+    <p-datepicker 
+        [(ngModel)]="selectedDate" 
+        (onSelect)="handleSelectDate($event)" 
+        [showButtonBar]="true" 
+        [inline]="true" 
+        [view]="filter() === 'year' ? 'year' : filter() === 'month' ? 'month' : 'date'"
+        [maxDate]="today"
+        appendTo="body"
+    >
+        <ng-template #buttonbar let-todayCallback="todayCallback">
+            <div class="flex justify-center w-full">
+                <p-button label="Aujourd'hui" severity="info" variant="text" size="small" (onClick)="todayCallback()" />
+            </div>
+        </ng-template>
+    </p-datepicker>
+</p-popover>

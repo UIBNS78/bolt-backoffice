@@ -31,7 +31,7 @@
                             </p-tag>
                         </div>
                         <div class="flex items-center justify-center">
-                            <p-tag severity="success" [rounded]="true" [pTooltip]="`Livré: ${man.stats.delivered.totalPrice | ariary}`" tooltipPosition="top">
+                            <p-tag severity="success" [rounded]="true" [pTooltip]="`Livrés: ${man.stats.delivered.totalPrice | ariary}`" tooltipPosition="top">
                                 <div class="flex items-center justify-between gap-2">
                                     <i class="pi pi-check" style="font-size: 0.7rem;"></i>
                                     <small style="font-size: 0.6rem;">{{ man.stats.delivered.count }}</small>
@@ -39,7 +39,7 @@
                             </p-tag>
                         </div>
                         <div class="flex items-center justify-center">
-                            <p-tag severity="warn" [rounded]="true" [pTooltip]="`Reporté: ${man.stats.reported.totalPrice | ariary}`" tooltipPosition="top">
+                            <p-tag severity="warn" [rounded]="true" [pTooltip]="`Reportés: ${man.stats.reported.totalPrice | ariary}`" tooltipPosition="top">
                                 <div class="flex items-center justify-between gap-2">
                                     <i class="pi pi-refresh" style="font-size: 0.7rem;"></i>
                                     <small style="font-size: 0.6rem;">{{ man.stats.reported.count }}</small>
@@ -47,7 +47,7 @@
                             </p-tag>
                         </div>
                         <div class="flex items-center justify-center">
-                            <p-tag severity="danger" [rounded]="true" [pTooltip]="`Annulé: ${man.stats.cancelled.totalPrice | ariary}`" tooltipPosition="top">
+                            <p-tag severity="danger" [rounded]="true" [pTooltip]="`Annulés: ${man.stats.cancelled.totalPrice | ariary}`" tooltipPosition="top">
                                 <div class="flex items-center justify-between gap-2">
                                     <i class="pi pi-times" style="font-size: 0.7rem;"></i>
                                     <small style="font-size: 0.6rem;">{{ man.stats.cancelled.count }}</small>

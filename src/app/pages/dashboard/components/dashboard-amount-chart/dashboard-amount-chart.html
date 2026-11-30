@@ -1,22 +1,29 @@
 <div class="flex flex-col gap-2">
-    <p-selectbutton 
-        [options]="[
-            { label: 'Semaine', value: 'week' },
-            { label: 'Mois', value: 'month' },
-            { label: 'Année', value: 'year' }
-        ]" 
-        [(ngModel)]="state" 
-        optionLabel="label" 
-        optionValue="value" 
-        [unselectable]="true"
-        size="small"
-    >
-        <ng-template #item let-item>
-            <small class="font-bold">{{ item.label }}</small>
-        </ng-template>
-    </p-selectbutton>
+    <div class="flex items-center justify-between">
+        <p-selectbutton 
+            [options]="[
+                { label: 'Semaine', value: 'week' },
+                { label: 'Mois', value: 'month' },
+                { label: 'Année', value: 'year' }
+            ]" 
+            [(ngModel)]="filter" 
+            optionLabel="label" 
+            optionValue="value" 
+            [unselectable]="true"
+            size="small"
+        >
+            <ng-template #item let-item>
+                <small class="font-bold">{{ item.label }}</small>
+            </ng-template>
+        </p-selectbutton>
+        <app-select-date-range-button
+            [disabled]="isLoading()"
+            (selectedDateChange)="selectedDate.set($event)" 
+            [filter]="filter()"
+        />
+    </div>
     <div class="flex flex-col gap-4 border rounded-xl border-gray-200 flex-1 p-4">
         <p class="font-bold">Graphique</p>
-        <p-chart type="bar" [data]="data" [options]="options" class="h-[16rem]" />
+        <p-chart type="bar" [data]="chartData()" [options]="options()" class="h-64" />
     </div>
 </div>

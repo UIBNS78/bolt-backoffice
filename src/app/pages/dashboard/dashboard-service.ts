@@ -8,6 +8,7 @@ import { TopOwner } from './types/top-owner';
 import { DmPerformance } from './types/dm-performance';
 import { UsersCount } from './types/users-count';
 import { DeliveryStats } from './types/delivery-stats';
+import { ChartFilter } from './types/chart-resume';
 
 @Injectable({
   providedIn: 'root',
@@ -52,5 +53,16 @@ export class DashboardService {
     });
 
     return this.http.get<DmPerformance[]>(`${environment.apiURL}/dashboard/dm-performance`, { params });
+  }
+
+  getChartResume({ filter, date }: ChartFilter): Observable<number[]> {
+    const params = new HttpParams({
+      fromObject: {
+        filter,
+        date: format(date, 'yyyy-MM-dd')
+      }
+    });
+    
+    return this.http.get<number[]>(`${environment.apiURL}/dashboard/chart-resume`, { params });
   }
 }

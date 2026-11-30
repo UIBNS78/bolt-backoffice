@@ -18,7 +18,7 @@
         [rounded]="true"
         [disabled]="disabled()"
     >
-        <small>{{ selectedDate() | todayYesterdayTomorrow: 'dd MMM yyyy' }}</small>
+        <small>{{ selectedDate() | todayYesterdayTomorrow: 'dd MMMM yyyy' }}</small>
     </p-button>
     <p-button 
         (click)="handleNextDay()"
