@@ -46,9 +46,9 @@ export class DashboardTopOwner implements OnInit, OnDestroy {
     const documentStyle = getComputedStyle(document.documentElement);
     const textColor = documentStyle.getPropertyValue('--p-text-color');
     this.colors.set([
-      documentStyle.getPropertyValue('--p-blue-500'),
-      documentStyle.getPropertyValue('--p-orange-500'),
-      documentStyle.getPropertyValue('--p-gray-500')
+      documentStyle.getPropertyValue('--p-blue-300'),
+      documentStyle.getPropertyValue('--p-gray-200'),
+      documentStyle.getPropertyValue('--p-yellow-200')
     ]);
 
     this.dashboardService.getTopOwners().pipe(
@@ -62,7 +62,7 @@ export class DashboardTopOwner implements OnInit, OnDestroy {
           {
             data: response.map(owner => owner.totalPackages),
             backgroundColor: this.colors(),
-            hoverBackgroundColor: [documentStyle.getPropertyValue('--p-blue-400'), documentStyle.getPropertyValue('--p-orange-400'), documentStyle.getPropertyValue('--p-gray-400')],
+            hoverBackgroundColor: [documentStyle.getPropertyValue('--p-blue-400'), documentStyle.getPropertyValue('--p-gray-300'), documentStyle.getPropertyValue('--p-yellow-300')],
           }
         ]
       });
