@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideStore } from '@ngxs/store';
@@ -14,12 +14,21 @@ import { environment } from 'environments/environment';
 import { MessageService } from 'primeng/api';
 import { provideNgxMask } from 'ngx-mask';
 import { DialogService } from 'primeng/dynamicdialog';
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
+
+registerLocaleData(localeFr);
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     // routing
     provideRouter(routes),
+    // date language 
+    {
+      provide: LOCALE_ID,
+      useValue: 'fr'
+    },
     // animations
     provideAnimationsAsync(),
     // primeNG

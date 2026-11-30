@@ -1,0 +1,47 @@
+<div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+        <div class="flex items-center justify-center p-3 rounded-full bg-gray-100">
+            <i class="pi pi-bolt text-gray-800"></i>
+        </div>
+        <div class="flex flex-col flex-1">
+            <span class="text-gray-500" style="font-size: 0.7rem;">Frais de livraison</span>
+            <p class="font-bold" style="font-size: 1rem;">{{ data().total | ariary}}</p>
+        </div>
+    </div>
+    <div class="flex items-center gap-2">
+        <div 
+            [ngClass]="{
+                'bg-green-50': data().delta.type === 'UP',
+                'bg-red-50': data().delta.type === 'DOWN',
+                'bg-gray-50': data().delta.type === 'NEUTRAL',
+                'flex items-center py-1 px-2 gap-1 rounded-md': true
+            }"
+        >
+            @if (data().delta.type !== 'NEUTRAL') {
+                <i 
+                    [ngClass]="{
+                        'text-green-500': data().delta.type === 'UP',
+                        'text-red-500': data().delta.type === 'DOWN',
+                        'text-gray-500': data().delta.type === 'NEUTRAL',
+                        'pi pi-arrow-up-right': true
+                    }" 
+                    style="font-size: 0.6rem;"
+                ></i>
+            }
+            <small 
+                [ngClass]="{'text-green-500': data().delta.type === 'UP', 'text-red-500': data().delta.type === 'DOWN'}"
+            >
+                {{ data().delta.percent }}%
+            </small>
+        </div>
+        @if (data().total > 0) {
+            <p-button (click)="openDetailsDialog.set(true)" icon="pi pi-ellipsis-v" [text]="true" severity="secondary" size="small" pTooltip="Plus de détails" tooltipPosition="left"></p-button>
+        }
+    </div>
+</div>
+
+<app-delivery-prices-dialog 
+    [visible]="openDetailsDialog()" 
+    (closeEmitter)="openDetailsDialog.set(false)"
+    [data]="data()"
+/>

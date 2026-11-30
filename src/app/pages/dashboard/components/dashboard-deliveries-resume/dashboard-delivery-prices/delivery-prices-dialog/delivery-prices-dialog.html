@@ -1,0 +1,40 @@
+<p-dialog header="Détails supplémentaires" [modal]="true" [visible]="visible()" (onHide)="closeEmitter.emit()" [style]="{ width: '30rem' }">
+    <div class="flex flex-col">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="pi pi-check" style="font-size: 0.8rem;"></i>
+                <span>Livrés</span>
+            </div>
+            <span class="text-blue-500" style="font-size: 0.8rem;">{{ data().status.delivered | ariary}}</span>
+        </div>
+        <p-divider />
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="pi pi-bullseye" style="font-size: 0.8rem;"></i>
+                <span>En cours</span>
+            </div>
+            <span class="text-blue-500" style="font-size: 0.8rem;">{{ data().status.inProgress| ariary}}</span>
+        </div>
+        <p-divider />
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="pi pi-refresh" style="font-size: 0.8rem;"></i>
+                <span>Reportés</span>
+            </div>
+            <span class="text-blue-500" style="font-size: 0.8rem;">{{ data().status.reported | ariary}}</span>
+        </div>
+        <p-divider />
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="pi pi-times" style="font-size: 0.8rem;"></i>
+                <span>Annulée</span>
+            </div>
+            <span class="text-blue-500" style="font-size: 0.8rem;">{{ data().status.cancelled | ariary}}</span>
+        </div>
+        <p-divider />
+        <div class="flex items-center justify-between">
+            <span class="font-bold">Total livrés</span>
+            <span class="text-blue-500" style="font-size: 1rem;">{{ data().total | ariary}}</span>
+        </div>
+    </div>
+</p-dialog>

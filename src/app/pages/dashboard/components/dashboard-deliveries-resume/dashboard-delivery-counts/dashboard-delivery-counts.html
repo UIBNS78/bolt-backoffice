@@ -1,0 +1,55 @@
+<div class="flex flex-col gap-6 border border-gray-200 rounded-xl p-4 h-full">
+    <div class="flex flex-col items-start gap-2">
+        <span class="text-gray-500" style="font-size: 0.7rem;">Total courses</span>
+        <div class="flex justify-between items-center w-full">
+            <p class="font-bold" style="font-size: 1rem;">{{ data().counts.filter(c => c.status !== 0).reduce((acc, cur) => acc + cur.value, 0) }}</p>
+            <div 
+                [ngClass]="{
+                    'bg-green-50': data().delta.type === 'UP',
+                    'bg-red-50': data().delta.type === 'DOWN',
+                    'bg-gray-50': data().delta.type === 'NEUTRAL',
+                    'flex items-center py-1 px-2 gap-1 rounded-md': true
+                }"
+            >
+                @if (data().delta.type !== 'NEUTRAL') {
+                    <i 
+                        [ngClass]="{
+                            'text-green-500': data().delta.type === 'UP',
+                            'text-red-500': data().delta.type === 'DOWN',
+                            'text-gray-500': data().delta.type === 'NEUTRAL',
+                            'pi pi-arrow-up-right': true
+                        }" 
+                        style="font-size: 0.6rem;"
+                    ></i>
+                }
+                <small 
+                    [ngClass]="{'text-green-500': data().delta.type === 'UP', 'text-red-500': data().delta.type === 'DOWN'}"
+                >
+                    {{ data().delta.percent }}%
+                </small>
+            </div>
+        </div>
+    </div>
+    <div class="flex flex-col gap-3">
+        <p-metergroup [value]="data().counts"class="block rounded-xl overflow-hidden">
+            <ng-template pTemplate="label"></ng-template>
+            <ng-template pTemplate="meter" let-value>
+                <span 
+                    [style.background]="value.color"
+                    [style.width]="value.percent + '%'"
+                    class="flex items-center justify-center h-full transition-all duration-500 first:rounded-l-xl last:rounded-r-xl"
+                    pTooltip="{{ value.label }} : {{ value.value }} courses"
+                    tooltipPosition="top"
+                ></span>
+            </ng-template>
+        </p-metergroup>
+        <div class="flex items-center justify-evenly">
+            @for (count of data().counts; track $index) {
+                <div class="flex items-center gap-2">
+                    <i [ngClass]="count.icon" [style.color]="count.color" style="font-size: 0.7rem;"></i>
+                    <span class="text-gray-500">{{ count.value }}</span>
+                </div>
+            }
+        </div>
+    </div>
+</div>
