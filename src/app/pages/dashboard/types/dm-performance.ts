@@ -4,6 +4,7 @@ export type DmPerformanceStats = {
     status: PackageStatus;
     count: number;
     totalPrice: number;
+    deliveryPrices: number;
 }
 
 export type DmPerformance = {
@@ -13,7 +14,10 @@ export type DmPerformance = {
     totals: {
         count: number;
         payment: number;
-        deliveryPrice: number;
+        deliveryPrice: {
+            total: number;
+            paid: number;
+        };
     };
     stats: {
         pending: DmPerformanceStats;

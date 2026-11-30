@@ -23,10 +23,18 @@
                 <td>
                     <div class="flex items-center justify-center gap-2">
                         <div class="flex items-center justify-center">
-                            <p-tag severity="info" [rounded]="true" [pTooltip]="`En cours: ${man.stats.pending.totalPrice | ariary}`" tooltipPosition="top">
+                            <p-tag severity="secondary" [rounded]="true" [pTooltip]="`En attente: ${man.stats.pending.totalPrice | ariary}`" tooltipPosition="top">
+                                <div class="flex items-center justify-between gap-2">
+                                    <i class="pi pi-hourglass" style="font-size: 0.7rem;"></i>
+                                    <small style="font-size: 0.6rem;">{{ man.stats.pending.count }}</small>
+                                </div>
+                            </p-tag>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <p-tag severity="info" [rounded]="true" [pTooltip]="`En cours: ${man.stats.inProgress.totalPrice | ariary}`" tooltipPosition="top">
                                 <div class="flex items-center justify-between gap-2">
                                     <i class="pi pi-bullseye" style="font-size: 0.7rem;"></i>
-                                    <small style="font-size: 0.6rem;">{{ man.stats.pending.count }}</small>
+                                    <small style="font-size: 0.6rem;">{{ man.stats.inProgress.count }}</small>
                                 </div>
                             </p-tag>
                         </div>
@@ -59,12 +67,19 @@
                 <td>
                     <div class="flex flex-col">
                         <p class="font-bold" style="text-align: end;" pTooltip="Versement reçu" tooltipPosition="right">{{ man.stats.delivered.totalPrice | ariary }}</p>
-                        @if (man.totals.payment > 0) {
+                        @if (man.totals.payment > 0 && man.totals.payment !== man.stats.delivered.totalPrice) {
                             <span class="text-gray-500" style="text-align: end; font-size: 0.7rem;" pTooltip="Prix total" tooltipPosition="right">{{ man.totals.payment | ariary }}</span>
                         }
                     </div>
                 </td>
-                <td class="font-bold" style="text-align: end;">{{ man.totals.deliveryPrice | ariary }}</td>
+                <td>
+                    <div class="flex flex-col">
+                        <p class="font-bold" style="text-align: end;" pTooltip="Reçus" tooltipPosition="top">{{ man.totals.deliveryPrice.paid | ariary }}</p>
+                        @if (man.totals.deliveryPrice.total > 0 && man.totals.deliveryPrice.total !== man.totals.deliveryPrice.paid) {
+                            <span class="text-gray-500" style="text-align: end; font-size: 0.7rem;" pTooltip="Total frais de livraison" tooltipPosition="top">{{ man.totals.deliveryPrice.total | ariary }}</span>
+                        }
+                    </div>
+                </td>
             </tr>
         </ng-template>
     </p-table>
