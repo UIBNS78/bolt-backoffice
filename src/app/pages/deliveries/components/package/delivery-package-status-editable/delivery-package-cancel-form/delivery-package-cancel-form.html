@@ -1,15 +1,23 @@
 <p-dialog header="Annuler le colis" [modal]="true" [visible]="visible()" (onHide)="handleClose()" [style]="{ width: '25rem' }">
     <form [formGroup]="form" (ngSubmit)="handleSubmit()">
-        <div class="flex flex-col gap-3">
-            <div class="flex flex-col gap-2 w-full">
-                <div class="flex flex-col">
+        <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-5 w-full">
+                <div class="flex flex-col gap-1 w-full">
                     <label for="cancelReason">Motif de l'annulation</label>
-                    <span class="text-gray-400">Saisissez la raison de l'annulation du colis.</span>
+                    <p-autocomplete formControlName="cancelReason" [suggestions]="reasonOptions()" [invalid]="form.get('cancelReason')?.invalid && (form.get('cancelReason')?.touched || form.get('cancelReason')?.dirty)" (completeMethod)="searchReason($event)" fluid appendTo="body" />
+                    @if (form.get('cancelReason')?.invalid && (form.get('cancelReason')?.touched || form.get('cancelReason')?.dirty)) {
+                        <p-message severity="error" size="small" variant="simple">Motif requise.</p-message>
+                    }
                 </div>
-                <p-autocomplete formControlName="cancelReason" [suggestions]="reasonOptions()" [invalid]="form.get('cancelReason')?.invalid && (form.get('cancelReason')?.touched || form.get('cancelReason')?.dirty)" (completeMethod)="searchReason($event)" fluid appendTo="body" />
-                @if (form.get('cancelReason')?.invalid && (form.get('cancelReason')?.touched || form.get('cancelReason')?.dirty)) {
-                    <p-message severity="error" size="small" variant="simple">Motif requise.</p-message>
-                }
+                <div class="flex items-center gap-3 w-full">
+                    <p-checkbox formControlName="deliveryPricePaid" [binary]="true" inputId="deliveryPricePaid" [invalid]="form.get('deliveryPricePaid')?.invalid && (form.get('deliveryPricePaid')?.touched || form.get('deliveryPricePaid')?.dirty)"></p-checkbox>
+                    <label for="deliveryPricePaid">
+                        <div class="flex flex-col">
+                            <span>Frais de livraison</span>
+                            <span class="text-gray-500">Cocher si les frais de livraison ont été payés malgré l'annulation</span>
+                        </div>
+                    </label>
+                </div>
             </div>
             <div class="flex items-center justify-end gap-3">
                 <p-button type="button" label="Annuler" severity="secondary" variant="outlined" size="small" (click)="handleClose()" />

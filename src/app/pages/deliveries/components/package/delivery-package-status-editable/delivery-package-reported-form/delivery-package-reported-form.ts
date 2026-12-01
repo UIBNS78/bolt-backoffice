@@ -4,6 +4,7 @@ import { PACKAGE_STATUS } from '@shared/types/package';
 import { addDays } from 'date-fns';
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
+import { CheckboxModule } from 'primeng/checkbox';
 import { DatePickerModule } from 'primeng/datepicker';
 import { DialogModule } from 'primeng/dialog';
 import { MessageModule } from 'primeng/message';
@@ -16,7 +17,8 @@ import { MessageModule } from 'primeng/message';
     ButtonModule,
     MessageModule,
     DatePickerModule,
-    AutoCompleteModule
+    AutoCompleteModule,
+    CheckboxModule
   ],
   templateUrl: './delivery-package-reported-form.html',
   styleUrl: './delivery-package-reported-form.css',
@@ -41,7 +43,8 @@ export class DeliveryPackageReportedForm {
   constructor() {
     this.form = this.formBuilder.group({
       reportedAt: [addDays(new Date(), 1), [Validators.required]],
-      reportedReason: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(30)]]
+      reportedReason: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(30)]],
+      deliveryPricePaid: [false, [Validators.required]]
     });
   }
 
@@ -55,6 +58,7 @@ export class DeliveryPackageReportedForm {
     formData.append("status", PACKAGE_STATUS.reported.toString());
     formData.append("reportedAt", new Date(this.form.get("reportedAt")?.value).toISOString());
     formData.append("reportedReason", this.form.get("reportedReason")?.value as string);
+    formData.append("deliveryPricePaid", this.form.get("deliveryPricePaid")?.value as string);
     this.submitEmitter.emit(formData);
   }
 
@@ -67,6 +71,11 @@ export class DeliveryPackageReportedForm {
   }
   
   handleClose(): void {
+    this.form.reset({
+      reportedAt: addDays(new Date(), 1),
+      reportedReason: "",
+      deliveryPricePaid: false
+    });
     this.closeEmitter.emit();
   }
 }
