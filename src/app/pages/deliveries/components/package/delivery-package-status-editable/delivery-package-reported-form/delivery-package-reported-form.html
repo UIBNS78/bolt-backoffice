@@ -28,6 +28,15 @@
                     <p-message severity="error" size="small" variant="simple">Motif requise.</p-message>
                 }
             </div>
+            <div class="flex items-center gap-3 w-full">
+                <p-checkbox formControlName="deliveryPricePaid" [binary]="true" inputId="deliveryPricePaid" [invalid]="form.get('deliveryPricePaid')?.invalid && (form.get('deliveryPricePaid')?.touched || form.get('deliveryPricePaid')?.dirty)"></p-checkbox>
+                <label for="deliveryPricePaid">
+                    <div class="flex flex-col">
+                        <span>Frais de livraison</span>
+                        <span class="text-gray-500">Cocher si les frais de livraison ont été payés malgré le report</span>
+                    </div>
+                </label>
+            </div>
             <div class="flex items-center justify-end gap-3">
                 <p-button type="button" label="Annuler" severity="secondary" variant="outlined" size="small" (click)="handleClose()" />
                 <p-button type="submit" label="Modifier" severity="contrast" size="small" />

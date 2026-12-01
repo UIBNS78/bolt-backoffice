@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { PACKAGE_STATUS } from '@shared/types/package';
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
+import { CheckboxModule } from 'primeng/checkbox';
 import { DialogModule } from 'primeng/dialog';
 import { MessageModule } from 'primeng/message';
 
@@ -14,6 +15,7 @@ import { MessageModule } from 'primeng/message';
     DialogModule,
     ButtonModule,
     MessageModule,
+    CheckboxModule
   ],
   templateUrl: './delivery-package-cancel-form.html',
   styleUrl: './delivery-package-cancel-form.css',
@@ -39,7 +41,8 @@ export class DeliveryPackageCancelForm {
 
   constructor() {
     this.form = this.formBuilder.group({
-      cancelReason: ['', [Validators.required, Validators.minLength(3), Validators.max(30)]]
+      cancelReason: ['', [Validators.required, Validators.minLength(3), Validators.max(30)]],
+      deliveryPricePaid: [false, [Validators.required]]
     });
   }
 
@@ -52,6 +55,7 @@ export class DeliveryPackageCancelForm {
     const formData: FormData = new FormData();
     formData.append("status", PACKAGE_STATUS.cancelled.toString());
     formData.append("cancelReason", this.form.get("cancelReason")?.value as string);
+    formData.append("deliveryPricePaid", this.form.get("deliveryPricePaid")?.value as string);
     this.submitEmitter.emit(formData);
   }
 
@@ -64,6 +68,10 @@ export class DeliveryPackageCancelForm {
   }
 
   handleClose(): void {
+    this.form.reset({
+      cancelReason: "",
+      deliveryPricePaid: false
+    });
     this.closeEmitter.emit();
   }
 }
