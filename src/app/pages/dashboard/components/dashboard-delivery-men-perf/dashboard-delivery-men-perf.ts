@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnDestroy, signal, WritableSignal } from '@angular/core';
+import { Component, effect, inject, OnDestroy, OnInit, signal, WritableSignal } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { FormsModule } from '@angular/forms';
 import { TagModule } from 'primeng/tag';
@@ -9,6 +9,8 @@ import { DmPerformance } from '../../types/dm-performance';
 import { SelectDateButton } from '../select-date-button/select-date-button';
 import { AriaryPipe } from '@shared/pipes/ariary-pipe';
 import { TooltipModule } from 'primeng/tooltip';
+import { PusherService } from 'core/services/pusher-service';
+import { pusherChannel, pusherEvent } from '@shared/constants/common';
 
 @Component({
   selector: 'app-dashboard-delivery-men-perf',
@@ -24,8 +26,9 @@ import { TooltipModule } from 'primeng/tooltip';
   templateUrl: './dashboard-delivery-men-perf.html',
   styleUrl: './dashboard-delivery-men-perf.css',
 })
-export class DashboardDeliveryMenPerf implements OnDestroy {
+export class DashboardDeliveryMenPerf implements OnInit, OnDestroy {
   // services
+  private readonly pusherService: PusherService = inject(PusherService);
   private readonly dashboardService: DashboardService = inject(DashboardService);
   
   // vars
@@ -39,7 +42,13 @@ export class DashboardDeliveryMenPerf implements OnDestroy {
       this.loadData();
     });
   }
-
+    
+  ngOnInit(): void {
+    this.pusherService.listen<void>(pusherChannel.ADMIN, pusherEvent.PACKAGE).pipe(
+      takeUntil(this.unsubscribe$)
+    ).subscribe(() => this.loadData());
+  }
+  
   ngOnDestroy(): void {
     this.unsubscribe$.next();
     this.unsubscribe$.complete();

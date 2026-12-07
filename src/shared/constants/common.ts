@@ -7,7 +7,13 @@ export const pusherChannel: {
 export const pusherEvent: {
     NOTIFICATIONS: "new-notification";
     USER_PRESENCE: "user-presence";
+    DELIVERY: "delivery";
+    PACKAGE: "package";
+    DELIVERY_AND_PACKAGE: "delivery-and-package";
 } = {
     NOTIFICATIONS: "new-notification",
-    USER_PRESENCE: "user-presence"
+    USER_PRESENCE: "user-presence",
+    DELIVERY: "delivery",
+    PACKAGE: "package",
+    DELIVERY_AND_PACKAGE: "delivery-and-package"
 } as const;

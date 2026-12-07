@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnDestroy, signal, WritableSignal } from '@angular/core';
+import { Component, effect, inject, OnDestroy, OnInit, signal, WritableSignal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { MeterGroupModule } from 'primeng/metergroup';
 import { TooltipModule } from 'primeng/tooltip';
@@ -6,6 +6,8 @@ import { DashboardService } from '../../dashboard-service';
 import { PackageStats } from '../../types/package-stats';
 import { catchError, distinctUntilChanged, finalize, of, Subject, takeUntil } from 'rxjs';
 import { SelectDateButton } from '../select-date-button/select-date-button';
+import { PusherService } from 'core/services/pusher-service';
+import { pusherChannel, pusherEvent } from '@shared/constants/common';
 
 @Component({
   selector: 'app-dashboard-package-status',
@@ -18,8 +20,9 @@ import { SelectDateButton } from '../select-date-button/select-date-button';
   templateUrl: './dashboard-package-status.html',
   styleUrl: './dashboard-package-status.css',
 })
-export class DashboardPackageStatus implements OnDestroy {
+export class DashboardPackageStatus implements OnInit, OnDestroy {
   // services
+  private readonly pusherService: PusherService = inject(PusherService);
   private readonly dashboardService: DashboardService = inject(DashboardService);
 
   // vars
@@ -31,8 +34,15 @@ export class DashboardPackageStatus implements OnDestroy {
 
   constructor() {
     effect(() => {
+      this.isLoading.set(true);
       this.getPackageStats();
     });
+  }
+  
+  ngOnInit(): void {
+    this.pusherService.listen<void>(pusherChannel.ADMIN, pusherEvent.PACKAGE).pipe(
+      takeUntil(this.unsubscribe$)
+    ).subscribe(() => this.getPackageStats());
   }
 
   ngOnDestroy(): void {
@@ -41,7 +51,6 @@ export class DashboardPackageStatus implements OnDestroy {
   }
 
   private getPackageStats(): void {
-    this.isLoading.set(true);
     this.dashboardService.getPackageStats(this.selectedDate()).pipe(
       takeUntil(this.unsubscribe$),
       finalize(() => this.isLoading.set(false)),
