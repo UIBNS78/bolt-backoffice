@@ -7,6 +7,8 @@ import { DashboardService } from '../../dashboard-service';
 import { TopOwner } from '../../types/top-owner';
 import { NgStyle } from '@angular/common';
 import { ImageModule } from 'primeng/image';
+import { PusherService } from 'core/services/pusher-service';
+import { pusherChannel, pusherEvent } from '@shared/constants/common';
 
 @Component({
   selector: 'app-dashboard-top-owner',
@@ -22,10 +24,11 @@ import { ImageModule } from 'primeng/image';
 })
 export class DashboardTopOwner implements OnInit, OnDestroy {
   // services
+  private readonly pusherService: PusherService = inject(PusherService);
   private readonly dashboardService: DashboardService = inject(DashboardService);
   
   // vars
-  private readonly unsubecribe$: Subject<void> = new Subject<void>();
+  private readonly unsubscribe$: Subject<void> = new Subject<void>();
   protected data: WritableSignal<TopOwner[]> = signal([]);
   protected chartData: WritableSignal<any> = signal({});
   protected isLoading: WritableSignal<boolean> = signal(false);
@@ -35,11 +38,12 @@ export class DashboardTopOwner implements OnInit, OnDestroy {
   ngOnInit() {
     this.isLoading.set(true);
     this.initChart();
+    this.pusherListenner();
   }
 
   ngOnDestroy() {
-    this.unsubecribe$.next();
-    this.unsubecribe$.complete();
+    this.unsubscribe$.next();
+    this.unsubscribe$.complete();
   }
 
   initChart() {
@@ -52,7 +56,7 @@ export class DashboardTopOwner implements OnInit, OnDestroy {
     ]);
 
     this.dashboardService.getTopOwners().pipe(
-      takeUntil(this.unsubecribe$),
+      takeUntil(this.unsubscribe$),
       finalize(() => this.isLoading.set(false)),
     ).subscribe((response: TopOwner[]) => {
       this.data.set(response)
@@ -76,5 +80,11 @@ export class DashboardTopOwner implements OnInit, OnDestroy {
         }
       };
     });
+  }
+
+  private pusherListenner(): void {
+    this.pusherService.listen<void>(pusherChannel.ADMIN, pusherEvent.PACKAGE).pipe(
+      takeUntil(this.unsubscribe$)
+    ).subscribe(() => this.initChart());
   }
 }

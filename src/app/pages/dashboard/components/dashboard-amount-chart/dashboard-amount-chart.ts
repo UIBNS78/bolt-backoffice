@@ -8,6 +8,8 @@ import { finalize, Subject, takeUntil } from 'rxjs';
 import { DashboardService } from '../../dashboard-service';
 import { SelectDateRangeButton } from './select-date-range-button/select-date-range-button';
 import { eachYearOfInterval, subYears } from 'date-fns';
+import { PusherService } from 'core/services/pusher-service';
+import { pusherChannel, pusherEvent } from '@shared/constants/common';
 
 @Component({
   selector: 'app-dashboard-amount-chart',
@@ -21,8 +23,9 @@ import { eachYearOfInterval, subYears } from 'date-fns';
   templateUrl: './dashboard-amount-chart.html',
   styleUrl: './dashboard-amount-chart.css',
 })
-export class DashboardAmountChart implements OnDestroy {
+export class DashboardAmountChart implements OnInit, OnDestroy {
     // services
+    private readonly pusherService: PusherService = inject(PusherService);
     private readonly dashboardService: DashboardService = inject(DashboardService);
 
     // vars
@@ -96,8 +99,15 @@ export class DashboardAmountChart implements OnDestroy {
 
     constructor() {
         effect(() => {
+            this.isLoading.set(true);
             this.loadData();
         });
+    }
+        
+    ngOnInit(): void {
+        this.pusherService.listen<void>(pusherChannel.ADMIN, pusherEvent.DELIVERY_AND_PACKAGE).pipe(
+            takeUntil(this.unsubscribe$)
+        ).subscribe(() => this.loadData());
     }
 
     ngOnDestroy(): void {
@@ -106,7 +116,6 @@ export class DashboardAmountChart implements OnDestroy {
     }
 
     private loadData(): void {
-        this.isLoading.set(true);
         this.dashboardService.getChartResume({
             filter: this.filter(),
             date: this.selectedDate()
