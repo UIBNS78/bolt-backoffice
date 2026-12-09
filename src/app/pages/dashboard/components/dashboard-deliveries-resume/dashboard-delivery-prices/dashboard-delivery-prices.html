@@ -18,15 +18,13 @@
             }"
         >
             @if (data().delta.type !== 'NEUTRAL') {
-                <i 
-                    [ngClass]="{
-                        'text-green-500': data().delta.type === 'UP',
-                        'text-red-500': data().delta.type === 'DOWN',
-                        'text-gray-500': data().delta.type === 'NEUTRAL',
-                        'pi pi-arrow-up-right': true
-                    }" 
-                    style="font-size: 0.6rem;"
-                ></i>
+                    <i 
+                        [ngClass]="[
+                            data().delta.type === 'DOWN' ? 'pi pi-arrow-down-right' : 'pi pi-arrow-up-right',
+                            data().delta.type === 'DOWN' ? 'text-red-500' : 'text-green-500'
+                        ]" 
+                        style="font-size: 0.6rem;"
+                    ></i>
             }
             <small 
                 [ngClass]="{'text-green-500': data().delta.type === 'UP', 'text-red-500': data().delta.type === 'DOWN'}"
